@@ -1,0 +1,92 @@
+/* Aula iconográfica · Glastonbury
+   Paleta sobria: azul institucional (iconos, según la maqueta) sobre blanco y grises.
+   Contrastes verificados (WCAG AA): texto #1f2937 / #ffffff = 14.7:1; blanco / #1f5fa8 = 6.3:1. */
+:root {
+  --blue: #1f5fa8;
+  --blue-dark: #17457a;
+  --navy: #14233a;
+  --ink: #1f2937;
+  --muted: #4b5563;
+  --line: #e5e7eb;
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --ok: #166534;
+  --bad: #9f1239;
+  --radius: 10px;
+  --shadow: 0 6px 14px rgba(20, 35, 58, .28);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--bg); }
+a { color: var(--blue); }
+a:hover { color: var(--blue-dark); }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--navy); color: #fff; padding: .6rem 1rem; z-index: 10; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- Portada del aula ---------- */
+.banner { background: var(--navy); color: #fff; text-align: center; padding: 3rem 1.25rem 2.5rem; }
+.banner h1 { color: #fff; margin: .25rem 0; font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.2; }
+.banner-kicker, .banner-sub { margin: 0; color: #cbd5e1; font-size: .95rem; }
+.home-main { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+.block { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.25rem 1.75rem; margin: 1.5rem 0; }
+.block h2 { margin: 0; text-align: center; font-size: 1.3rem; letter-spacing: .02em; color: var(--navy); }
+.block-desc { margin: .25rem 0 1.25rem; text-align: center; color: var(--muted); font-size: .95rem; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.tile { display: flex; flex-direction: column; align-items: center; text-align: center; text-decoration: none; color: var(--ink); padding: .75rem .5rem; border-radius: var(--radius); }
+.tile:hover .circle, .tile:focus-visible .circle { transform: translateY(-3px); background: var(--blue-dark); }
+.circle { width: 96px; height: 96px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; box-shadow: var(--shadow); transition: transform .15s ease, background .15s ease; }
+.tile-label { margin-top: .75rem; font-weight: 700; }
+.tile-sub { font-size: .9rem; color: var(--muted); line-height: 1.35; }
+.foot { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 1rem 2rem; }
+
+/* ---------- Páginas internas ---------- */
+.topbar { background: var(--navy); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1.25rem; flex-wrap: wrap; }
+.topbar a { color: #fff; text-decoration: none; }
+.topbar .brand { font-weight: 700; }
+.topbar .back:hover, .topbar .brand:hover { text-decoration: underline; }
+.content { max-width: 860px; margin: 0 auto; padding: 1.75rem 1.25rem 2.5rem; }
+.page-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.page-icon { width: 64px; height: 64px; flex: none; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; box-shadow: var(--shadow); }
+.kicker { margin: 0; color: var(--muted); font-size: .9rem; }
+h1 { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.2; color: var(--navy); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.4rem; margin: 1rem 0; }
+.card h2 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--navy); }
+.card h3 { margin: 1.1rem 0 .4rem; font-size: 1.02rem; }
+.card > :last-child { margin-bottom: 0; }
+.lead { border-left: 4px solid var(--blue); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.grid-3 .card { margin: 0; }
+.note { color: var(--muted); font-size: .95rem; }
+.sources li { margin: .2rem 0; }
+code { background: var(--bg); padding: .1rem .35rem; border-radius: 4px; font-size: .95em; }
+table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .97rem; }
+caption { text-align: left; font-weight: 700; padding-bottom: .35rem; color: var(--muted); }
+th, td { border-bottom: 1px solid var(--line); padding: .55rem .6rem; text-align: left; vertical-align: top; }
+thead th { background: var(--bg); }
+tr.total td { font-weight: 700; }
+.btn { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; padding: .6rem 1.1rem; border-radius: 8px; border: 2px solid var(--blue); font: inherit; font-weight: 600; cursor: pointer; margin: .25rem .4rem .25rem 0; }
+.btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+.btn-ghost { background: transparent; color: var(--blue); }
+.btn-ghost:hover { color: #fff; }
+.btn-lg { font-size: 1.1rem; padding: .8rem 1.4rem; }
+.btn.is-pending { background: #9ca3af; border-color: #9ca3af; cursor: not-allowed; }
+.page-nav { margin-top: 2rem; }
+
+/* ---------- Autoevaluación ---------- */
+.quiz fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 1rem; padding: .8rem 1rem; }
+.quiz legend { font-weight: 600; padding: 0 .3rem; }
+.quiz label { display: block; padding: .3rem .2rem; cursor: pointer; }
+.quiz input { margin-right: .45rem; accent-color: var(--blue); }
+.fb { margin: .4rem 0 0; font-size: .95rem; }
+.fb.ok { color: var(--ok); }
+.fb.bad { color: var(--bad); }
+.score { font-weight: 700; margin: .5rem 0 0; }
+
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+  .circle { width: 84px; height: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
